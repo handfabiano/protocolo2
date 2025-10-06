@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Protocolo Municipal</title>
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* Toggle Switch Functionality */
+        input[type="checkbox"]:checked + label {
+            background: #3b82f6 !important;
+        }
+        
+        input[type="checkbox"]:checked + label span {
+            transform: translateX(24px) !important;
+            background: white !important;
+        }
+        
+        /* Dependent Fields - Hidden by default */
+        .dependent-fields {
+            display: none !important;
+            opacity: 0;
+            transform: translateY(-10px);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .dependent-fields.active {
+            display: block !important;
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Card hover effects */
+        .option-card {
+            transition: all 0.3s ease;
+        }
+        
+        .option-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        }
+        
+        .option-card.active {
+            border-color: #3b82f6 !important;
+            box-shadow: 0 8px 25px rgba(59, 130, 246, 0.2);
+        }
+        
+        .option-card.active-orange {
+            border-color: #f59e0b !important;
+            box-shadow: 0 8px 25px rgba(245, 158, 11, 0.2);
+        }
+        
+        /* Urgency radio buttons enhanced */
+        .urgency-option input[type="radio"]:checked + label {
+            transform: scale(1.05);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+        
+        .urgency-option input[type="radio"]:checked + label[for="urgencia-normal"] {
+            background: #475569 !important;
+            color: white !important;
+            border-color: #475569 !important;
+        }
+        
+        .urgency-option input[type="radio"]:checked + label[for="urgencia-urgente"] {
+            background: #f59e0b !important;
+            color: white !important;
+            border-color: #f59e0b !important;
+        }
+        
+        .urgency-option input[type="radio"]:checked + label[for="urgencia-critica"] {
+            background: #dc2626 !important;
+            color: white !important;
+            border-color: #dc2626 !important;
+        }
+        
+        /* Animation for protocol details */
+        .protocol-details {
+            transform: scale(0.95);
+            opacity: 0;
+            transition: all 0.3s ease;
+        }
+        
+        .protocol-details.show {
+            transform: scale(1);
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="main-header">
+        <div class="header-container">
+            <div class="header-left">
+                <img src="https://via.placeholder.com/60x60?text=M" alt="Logo Município" class="logo-municipio">
+                <div class="header-info">
+                    <h1>Sistema de Protocolo</h1>
+                    <p>Gabinete do Vereador</p>
+                </div>
+            </div>
+            <div class="header-right">
+                <div class="vereador-info">
+                    <div class="vereador-nome">Marcelo Nunes</div>
+                    <div class="vereador-cargo">Vereador</div>
+                </div>
+                <img src="https://via.placeholder.com/60x60?text=V" alt="Logo Vereador" class="logo-vereador">
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="protocolo-container">
+            <!-- Progress Bar -->
+            <div class="progress-container">
+                <div class="progress-bar">
+                    <div class="progress-step active">
+                        <div class="step-number">1</div>
+                        <span>Tipo</span>
+                    </div>
+                    <div class="progress-step">
+                        <div class="step-number">2</div>
+                        <span>Dados</span>
+                    </div>
+                    <div class="progress-step">
+                        <div class="step-number">3</div>
+                        <span>Anexos</span>
+                    </div>
+                    <div class="progress-step">
+                        <div class="step-number">4</div>
+                        <span>Revisar</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Form Container -->
+            <div class="form-container">
+                <form id="protocoloForm" class="protocolo-form" novalidate>
+                    
+                    <!-- Step 1: Tipo de Movimento -->
+                    <div class="form-step active" data-step="1">
+                        <div class="step-header">
+                            <h2>Tipo de Movimento</h2>
+                            <p>Selecione se este protocolo é de entrada ou saída</p>
+                        </div>
+
+                        <div class="movement-type-cards">
+                            <div class="movement-card">
+                                <div class="card-radio">
+                                    <input type="radio" name="tipoMovimento" value="entrada" id="entrada">
+                                </div>
+                                <div class="card-icon">
+                                    <i class="ri-download-line"></i>
+                                </div>
+                                <h3>Entrada</h3>
+                                <p>Documento recebido de outros órgãos ou particulares</p>
+                            </div>
+                            
+                            <div class="movement-card">
+                                <div class="card-radio">
+                                    <input type="radio" name="tipoMovimento" value="saida" id="saida">
+                                </div>
+                                <div class="card-icon">
+                                    <i class="ri-upload-line"></i>
+                                </div>
+                                <h3>Saída</h3>
+                                <p>Documento enviado para outros órgãos ou particulares</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 2: Dados do Protocolo -->
+                    <div class="form-step" data-step="2">
+                        <div class="step-header">
+                            <h2>Dados do Protocolo</h2>
+                            <p>Preencha as informações do documento</p>
+                        </div>
+
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="tipoDocumento" class="form-label">
+                                    Tipo de Documento 
+                                    <span class="required">*</span>
+                                </label>
+                                <select id="tipoDocumento" name="tipoDocumento" class="form-control" required>
+                                    <option value="">Selecione o tipo...</option>
+                                    <option value="oficio">Ofício</option>
+                                    <option value="memorando">Memorando</option>
+                                    <option value="requerimento">Requerimento</option>
+                                    <option value="processo">Processo</option>
+                                    <option value="outro">Outro</option>
+                                </select>
+                                <div class="error-message">Selecione o tipo de documento</div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="numeroDocumento" class="form-label">Número do Documento</label>
+                                <input type="text" id="numeroDocumento" name="numeroDocumento" class="form-control" 
+                                       placeholder="Número do documento de origem">
+                                <div class="form-hint">Deixe em branco para gerar automaticamente</div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="assunto" class="form-label">
+                                Assunto 
+                                <span class="required">*</span>
+                            </label>
+                            <input type="text" id="assunto" name="assunto" class="form-control" 
+                                   placeholder="Resumo do assunto tratado" required maxlength="150">
+                            <div class="char-counter">
+                                <span class="current">0</span>/<span class="max">150</span>
+                            </div>
+                            <div class="error-message">Informe o assunto do protocolo</div>
+                        </div>
+
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="orgaoOrigem" class="form-label">
+                                    Órgão de Origem 
+                                    <span class="required">*</span>
+                                </label>
+                                <input type="text" id="orgaoOrigem" name="orgaoOrigem" class="form-control" required>
+                                <div class="error-message">Informe o órgão de origem</div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="orgaoDestino" class="form-label">
+                                    Órgão de Destino 
+                                    <span class="required">*</span>
+                                </label>
+                                <input type="text" id="orgaoDestino" name="orgaoDestino" class="form-control" required>
+                                <div class="error-message">Informe o órgão de destino</div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="responsavel" class="form-label">Responsável pelo Encaminhamento</label>
+                            <input type="text" id="responsavel" name="responsavel" class="form-control" 
+                                   placeholder="Nome do responsável">
+                        </div>
+
+                        <!-- Options Cards -->
+                        <div style="display: grid; gap: 24px; margin-bottom: 32px;">
+                            
+                            <!-- Protocolo de Origem -->
+                            <div style="background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%); border-radius: 16px; border: 2px solid #e2e8f0; overflow: hidden; transition: all 0.3s ease; position: relative;">
+                                <div style="padding: 24px;">
+                                    <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px;">
+                                        <div style="display: flex; align-items: center; gap: 16px;">
+                                            <div style="width: 56px; height: 56px; background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%); border-radius: 12px; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);">
+                                                <i class="ri-reply-line" style="font-size: 24px; color: white;"></i>
+                                            </div>
+                                            <div>
+                                                <h3 style="margin: 0; font-size: 18px; font-weight: 700; color: #1e293b; margin-bottom: 4px;">Resposta a Protocolo</h3>
+                                                <p style="margin: 0; color: #64748b; font-size: 14px; line-height: 1.4;">Vincular este protocolo como resposta a um protocolo de entrada existente</p>
+                                            </div>
+                                        </div>
+                                        
+                                        <!-- Toggle Switch -->
+                                        <div style="position: relative;">
+                                            <input type="checkbox" id="provocadoProtocolo" style="position: absolute; opacity: 0; pointer-events: none;">
+                                            <label for="provocadoProtocolo" style="display: block; width: 56px; height: 32px; background: #cbd5e1; border-radius: 16px; cursor: pointer; position: relative; transition: all 0.3s ease; box-shadow: inset 0 2px 4px rgba(0,0,0,0.1);">
+                                                <span style="position: absolute; top: 4px; left: 4px; width: 24px; height: 24px; background: white; border-radius: 50%; transition: all 0.3s ease; box-shadow: 0 2px 6px rgba(0,0,0,0.2);"></span>
+                                            </label>
+                                        </div>
+                                    </div>
+                                    
+                                    <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                                        <span style="background: rgba(59, 130, 246, 0.1); color: #1d4ed8; padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 600;">
+                                            <i class="ri-link" style="font-size: 12px; margin-right: 4px;"></i>
+                                            Vinculação
+                                        </span>
+                                        <span style="background: rgba(16, 185, 129, 0.1); color: #059669; padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 600;">
+                                            <i class="ri-time-line" style="font-size: 12px; margin-right: 4px;"></i>
+                                            Histórico
+                                        </span>
+                                    </div>
+                                </div>
+
+                                <!-- Campos expandidos -->
+                                <div class="dependent-fields" id="protocoloOrigemGroup" style="margin: 0; background: white; border-top: 1px solid #e2e8f0; border-radius: 0;">
+                                    <div style="padding: 24px;">
+                                        <div style="margin-bottom: 20px;">
+                                            <h4 style="margin: 0 0 8px 0; color: #1d4ed8; font-size: 16px; font-weight: 600; display: flex; align-items: center; gap: 8px;">
+                                                <i class="ri-search-line"></i>
+                                                Localizar Protocolo Original
+                                            </h4>
+                                            <p style="margin: 0; color: #64748b; font-size: 14px;">Informe o número do protocolo que está sendo respondido</p>
+                                        </div>
+                                        
+                                        <div class="input-with-button" style="margin-bottom: 20px;">
+                                            <input type="text" id="protocoloOrigem" class="form-control" 
+                                                   placeholder="Ex: 2024-123456789" 
+                                                   style="border-radius: 12px; border: 2px solid #e2e8f0; padding: 12px 16px; font-size: 14px;">
+                                            <button type="button" id="buscarProtocoloBtn" class="btn btn-primary" style="border-radius: 12px; padding: 12px 20px; background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%); border: none; font-weight: 600;">
+                                                <i class="ri-search-line" style="margin-right: 6px;"></i>
+                                                Buscar
+                                            </button>
+                                        </div>
+                                        
+                                        <div class="protocol-details" id="detalhesProtocolo" style="background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%); border: 2px solid #a7f3d0; border-radius: 12px; padding: 20px;">
+                                            <div class="details-header" style="margin-bottom: 16px;">
+                                                <h4 style="margin: 0; color: #065f46; font-size: 16px; font-weight: 600; display: flex; align-items: center; gap: 8px;">
+                                                    <i class="ri-check-circle-fill"></i>
+                                                    Protocolo Encontrado
+                                                </h4>
+                                                <span class="details-status" style="background: #059669; color: white; padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 600;">ATIVO</span>
+                                            </div>
+                                            <div class="details-content" style="display: grid; gap: 12px;">
+                                                <div class="detail-item" style="display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid rgba(5, 95, 70, 0.1);">
+                                                    <strong style="color: #065f46; font-weight: 600;">Assunto:</strong> 
+                                                    <span id="protocoloAssunto" style="color: #047857; text-align: right; max-width: 60%;">-</span>
+                                                </div>
+                                                <div class="detail-item" style="display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid rgba(5, 95, 70, 0.1);">
+                                                    <strong style="color: #065f46; font-weight: 600;">Data:</strong> 
+                                                    <span id="protocoloData" style="color: #047857;">-</span>
+                                                </div>
+                                                <div class="detail-item" style="display: flex; justify-content: space-between; padding: 8px 0;">
+                                                    <strong style="color: #065f46; font-weight: 600;">Status:</strong> 
+                                                    <span id="protocoloStatus" style="color: #047857; font-weight: 600;">-</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Providências -->
+                            <div style="background: linear-gradient(135deg, #fefce8 0%, #fef3c7 100%); border-radius: 16px; border: 2px solid #fcd34d; overflow: hidden; transition: all 0.3s ease; position: relative;">
+                                <div style="padding: 24px;">
+                                    <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px;">
+                                        <div style="display: flex; align-items: center; gap: 16px;">
+                                            <div style="width: 56px; height: 56px; background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); border-radius: 12px; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 12px rgba(245, 158, 11, 0.3);">
+                                                <i class="ri-task-line" style="font-size: 24px; color: white;"></i>
+                                            </div>
+                                            <div>
+                                                <h3 style="margin: 0; font-size: 18px; font-weight: 700; color: #92400e; margin-bottom: 4px;">Requer Providências</h3>
+                                                <p style="margin: 0; color: #a16207; font-size: 14px; line-height: 1.4;">Este protocolo necessita de ações específicas ou encaminhamentos</p>
+                                            </div>
+                                        </div>
+                                        
+                                        <!-- Toggle Switch -->
+                                        <div style="position: relative;">
+                                            <input type="checkbox" id="precisaProvidencias" style="position: absolute; opacity: 0; pointer-events: none;">
+                                            <label for="precisaProvidencias" style="display: block; width: 56px; height: 32px; background: #fed7aa; border-radius: 16px; cursor: pointer; position: relative; transition: all 0.3s ease; box-shadow: inset 0 2px 4px rgba(0,0,0,0.1);">
+                                                <span style="position: absolute; top: 4px; left: 4px; width: 24px; height: 24px; background: white; border-radius: 50%; transition: all 0.3s ease; box-shadow: 0 2px 6px rgba(0,0,0,0.2);"></span>
+                                            </label>
+                                        </div>
+                                    </div>
+                                    
+                                    <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                                        <span style="background: rgba(245, 158, 11, 0.2); color: #92400e; padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 600;">
+                                            <i class="ri-calendar-check-line" style="font-size: 12px; margin-right: 4px;"></i>
+                                            Prazo
+                                        </span>
+                                        <span style="background: rgba(239, 68, 68, 0.1); color: #dc2626; padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 600;">
+                                            <i class="ri-alert-line" style="font-size: 12px; margin-right: 4px;"></i>
+                                            Urgência
+                                        </span>
+                                        <span style="background: rgba(16, 185, 129, 0.1); color: #059669; padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 600;">
+                                            <i class="ri-user-line" style="font-size: 12px; margin-right: 4px;"></i>
+                                            Responsável
+                                        </span>
+                                    </div>
+                                </div>
+
+                                <!-- Campos expandidos -->
+                                <div class="dependent-fields" id="camposProvidencias" style="margin: 0; background: white; border-top: 1px solid #fcd34d; border-radius: 0;">
+                                    <div style="padding: 24px;">
+                                        <div style="margin-bottom: 20px;">
+                                            <h4 style="margin: 0 0 8px 0; color: #d97706; font-size: 16px; font-weight: 600; display: flex; align-items: center; gap: 8px;">
+                                                <i class="ri-clipboard-line"></i>
+                                                Configurar Providências
+                                            </h4>
+                                            <p style="margin: 0; color: #a16207; font-size: 14px;">Defina as ações necessárias e responsabilidades</p>
+                                        </div>
+                                        
+                                        <div class="form-group" style="margin-bottom: 20px;">
+                                            <label for="despacho" class="form-label" style="display: flex; align-items: center; gap: 8px; margin-bottom: 8px; color: #92400e; font-weight: 600;">
+                                                <i class="ri-edit-line"></i>
+                                                Despacho 
+                                                <span class="required" style="color: #dc2626;">*</span>
+                                            </label>
+                                            <textarea id="despacho" name="despacho" class="form-control" rows="3" 
+                                                      placeholder="Descreva as providências necessárias, orientações e direcionamentos..."
+                                                      style="border-radius: 12px; border: 2px solid #fcd34d; background: #fffbeb; resize: vertical; padding: 12px 16px;"></textarea>
+                                            <div class="error-message">Informe o despacho</div>
+                                        </div>
+
+                                        <div class="form-grid" style="margin-bottom: 20px;">
+                                            <div class="form-group">
+                                                <label for="responsavelProvidencias" class="form-label" style="display: flex; align-items: center; gap: 8px; margin-bottom: 8px; color: #92400e; font-weight: 600;">
+                                                    <i class="ri-user-settings-line"></i>
+                                                    Responsável 
+                                                    <span class="required" style="color: #dc2626;">*</span>
+                                                </label>
+                                                <select id="responsavelProvidencias" name="responsavelProvidencias" class="form-control" style="border-radius: 12px; border: 2px solid #fcd34d; background: #fffbeb; padding: 12px 16px;">
+                                                    <option value="">Selecione o setor responsável...</option>
+                                                    <option value="setor1">Setor Administrativo</option>
+                                                    <option value="setor2">Setor Jurídico</option>
+                                                    <option value="setor3">Setor de Obras</option>
+                                                    <option value="setor4">Setor de Saúde</option>
+                                                </select>
+                                                <div class="error-message">Selecione o responsável</div>
+                                            </div>
+
+                                            <div class="form-group">
+                                                <label for="prazoProvidencias" class="form-label" style="display: flex; align-items: center; gap: 8px; margin-bottom: 8px; color: #92400e; font-weight: 600;">
+                                                    <i class="ri-calendar-event-line"></i>
+                                                    Prazo Limite
+                                                    <span class="required" style="color: #dc2626;">*</span>
+                                                </label>
+                                                <input type="date" id="prazoProvidencias" name="prazoProvidencias" class="form-control" style="border-radius: 12px; border: 2px solid #fcd34d; background: #fffbeb; padding: 12px 16px;">
+                                                <div class="error-message">Informe o prazo</div>
+                                            </div>
+                                        </div>
+
+                                        <div class="form-group">
+                                            <label class="form-label" style="display: flex; align-items: center; gap: 8px; margin-bottom: 12px; color: #92400e; font-weight: 600;">
+                                                <i class="ri-speed-line"></i>
+                                                Nível de Urgência
+                                            </label>
+                                            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px;">
+                                                <div class="urgency-option">
+                                                    <input type="radio" name="urgencia" value="normal" id="urgencia-normal" checked style="position: absolute; opacity: 0;">
+                                                    <label for="urgencia-normal" style="display: block; padding: 12px 16px; border-radius: 12px; background: #f1f5f9; border: 2px solid #cbd5e1; color: #475569; font-weight: 600; text-align: center; cursor: pointer; transition: all 0.3s ease;">
+                                                        <i class="ri-time-line" style="display: block; font-size: 20px; margin-bottom: 4px; opacity: 0.7;"></i>
+                                                        Normal
+                                                    </label>
+                                                </div>
+                                                <div class="urgency-option">
+                                                    <input type="radio" name="urgencia" value="urgente" id="urgencia-urgente" style="position: absolute; opacity: 0;">
+                                                    <label for="urgencia-urgente" style="display: block; padding: 12px 16px; border-radius: 12px; background: #fef3c7; border: 2px solid #fcd34d; color: #92400e; font-weight: 600; text-align: center; cursor: pointer; transition: all 0.3s ease;">
+                                                        <i class="ri-alarm-warning-line" style="display: block; font-size: 20px; margin-bottom: 4px;"></i>
+                                                        Urgente
+                                                    </label>
+                                                </div>
+                                                <div class="urgency-option">
+                                                    <input type="radio" name="urgencia" value="muito-urgente" id="urgencia-critica" style="position: absolute; opacity: 0;">
+                                                    <label for="urgencia-critica" style="display: block; padding: 12px 16px; border-radius: 12px; background: #fee2e2; border: 2px solid #fca5a5; color: #dc2626; font-weight: 600; text-align: center; cursor: pointer; transition: all 0.3s ease;">
+                                                        <i class="ri-alarm-line" style="display: block; font-size: 20px; margin-bottom: 4px;"></i>
+                                                        Crítico
+                                                    </label>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="observacoes" class="form-label">Observações Adicionais</label>
+                            <textarea id="observacoes" name="observacoes" class="form-control" rows="3" 
+                                      placeholder="Informações adicionais relevantes..."></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Step 3: Upload de Arquivos -->
+                    <div class="form-step" data-step="3">
+                        <div class="step-header">
+                            <h2>Anexos</h2>
+                            <p>Adicione os documentos relacionados ao protocolo</p>
+                        </div>
+
+                        <div class="file-upload-section">
+                            <div class="file-upload-area" id="fileUploadArea">
+                                <div class="upload-content">
+                                    <div class="upload-icon">
+                                        <i class="ri-upload-cloud-2-line"></i>
+                                    </div>
+                                    <h3>Arraste arquivos aqui</h3>
+                                    <p>ou clique para selecionar do seu computador</p>
+                                    <button type="button" class="btn btn-secondary">
+                                        <i class="ri-file-add-line"></i>
+                                        Selecionar Arquivos
+                                    </button>
+                                    <input type="file" class="file-upload-input" multiple 
+                                           accept=".pdf,.doc,.docx,.jpg,.jpeg,.png,.txt">
+                                </div>
+                                
+                                <div class="upload-info">
+                                    <p><strong>Formatos aceitos:</strong> PDF, DOC, DOCX, JPG, PNG, TXT</p>
+                                    <p><strong>Tamanho máximo:</strong> 10MB por arquivo</p>
+                                </div>
+                            </div>
+
+                            <div class="file-list" id="fileList">
+                                <!-- Arquivos selecionados aparecerão aqui via JavaScript -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 4: Revisão -->
+                    <div class="form-step" data-step="4">
+                        <div class="step-header">
+                            <h2>Revisar Dados</h2>
+                            <p>Confira as informações antes de enviar o protocolo</p>
+                        </div>
+
+                        <div class="review-section">
+                            <div class="review-group">
+                                <h3>
+                                    <i class="ri-file-text-line"></i>
+                                    Informações Básicas
+                                </h3>
+                                <div class="review-item">
+                                    <div class="review-label">Tipo de Movimento</div>
+                                    <div class="review-value" id="review-tipoMovimento">-</div>
+                                </div>
+                                <div class="review-item">
+                                    <div class="review-label">Tipo de Documento</div>
+                                    <div class="review-value" id="review-tipoDocumento">-</div>
+                                </div>
+                                <div class="review-item">
+                                    <div class="review-label">Assunto</div>
+                                    <div class="review-value" id="review-assunto">-</div>
+                                </div>
+                                <div class="review-item">
+                                    <div class="review-label">Órgão de Origem</div>
+                                    <div class="review-value" id="review-orgaoOrigem">-</div>
+                                </div>
+                                <div class="review-item">
+                                    <div class="review-label">Órgão de Destino</div>
+                                    <div class="review-value" id="review-orgaoDestino">-</div>
+                                </div>
+                            </div>
+
+                            <div class="review-group">
+                                <h3>
+                                    <i class="ri-attachment-line"></i>
+                                    Anexos
+                                </h3>
+                                <div class="review-item">
+                                    <div class="review-label">Total de Arquivos</div>
+                                    <div class="review-value" id="review-totalArquivos">0</div>
+                                </div>
+                                <div class="review-item">
+                                    <div class="review-label">Tamanho Total</div>
+                                    <div class="review-value" id="review-tamanhoTotal">0 MB</div>
+                                </div>
+                            </div>
+
+                            <div class="review-group" id="review-providencias-group" style="display: none;">
+                                <h3>
+                                    <i class="ri-task-line"></i>
+                                    Providências
+                                </h3>
+                                <div class="review-item">
+                                    <div class="review-label">Despacho</div>
+                                    <div class="review-value" id="review-despacho">-</div>
+                                </div>
+                                <div class="review-item">
+                                    <div class="review-label">Responsável</div>
+                                    <div class="review-value" id="review-responsavelProvidencias">-</div>
+                                </div>
+                                <div class="review-item">
+                                    <div class="review-label">Prazo</div>
+                                    <div class="review-value" id="review-prazoProvidencias">-</div>
+                                </div>
+                                <div class="review-item">
+                                    <div class="review-label">Urgência</div>
+                                    <div class="review-value" id="review-urgencia">Normal</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Form Navigation -->
+                    <div class="form-navigation">
+                        <button type="button" id="prevBtn" class="btn btn-secondary" style="display: none;">
+                            <i class="ri-arrow-left-line"></i>
+                            Anterior
+                        </button>
+                        
+                        <div style="flex: 1;"></div>
+                        
+                        <button type="button" id="nextBtn" class="btn btn-primary">
+                            Próximo
+                            <i class="ri-arrow-right-line"></i>
+                        </button>
+                        
+                        <button type="submit" id="submitBtn" class="btn btn-success" style="display: none;">
+                            <i class="ri-send-plane-line"></i>
+                            Enviar Protocolo
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-content">
+            <div class="loading-spinner"></div>
+            <p>Processando protocolo...</p>
+        </div>
+    </div>
+
+    <!-- Container para notificações (criado dinamicamente pelo JS) -->
+    <div id="notificationContainer"></div>
+
+    <!-- Scripts -->
+    <script src="all-in-one.js"></script>
+</body>
+</html>

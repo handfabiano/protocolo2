@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Timeline de Protocolo</title>
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --info: #06b6d4;
+            --gray-50: #f8fafc;
+            --gray-100: #f1f5f9;
+            --gray-200: #e2e8f0;
+            --gray-300: #cbd5e1;
+            --gray-400: #94a3b8;
+            --gray-500: #64748b;
+            --gray-600: #475569;
+            --gray-700: #334155;
+            --gray-800: #1e293b;
+            --gray-900: #0f172a;
+        }
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--gray-50);
+            padding: 20px;
+            line-height: 1.6;
+        }
+        
+        .timeline-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+        }
+        
+        .timeline-header {
+            margin-bottom: 32px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--gray-200);
+        }
+        
+        .timeline-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--gray-900);
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .timeline-subtitle {
+            color: var(--gray-600);
+            font-size: 14px;
+        }
+        
+        .protocol-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            margin-top: 16px;
+            padding: 16px;
+            background: var(--gray-50);
+            border-radius: 12px;
+        }
+        
+        .info-item {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+        
+        .info-label {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--gray-500);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        
+        .info-value {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--gray-800);
+        }
+        
+        .timeline-wrapper {
+            position: relative;
+        }
+        
+        .timeline {
+            position: relative;
+            padding-left: 40px;
+        }
+        
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 16px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(180deg, var(--primary) 0%, var(--gray-300) 100%);
+        }
+        
+        .timeline-item {
+            position: relative;
+            margin-bottom: 32px;
+            padding-left: 24px;
+            animation: fadeInUp 0.6s ease forwards;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        
+        .timeline-item:nth-child(1) { animation-delay: 0.1s; }
+        .timeline-item:nth-child(2) { animation-delay: 0.2s; }
+        .timeline-item:nth-child(3) { animation-delay: 0.3s; }
+        .timeline-item:nth-child(4) { animation-delay: 0.4s; }
+        .timeline-item:nth-child(5) { animation-delay: 0.5s; }
+        .timeline-item:nth-child(n+6) { animation-delay: 0.6s; }
+        
+        .timeline-marker {
+            position: absolute;
+            left: -32px;
+            top: 4px;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: 600;
+            border: 3px solid white;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            z-index: 2;
+        }
+        
+        .timeline-content {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+            border: 1px solid var(--gray-200);
+            transition: all 0.3s ease;
+        }
+        
+        .timeline-content:hover {
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            transform: translateY(-1px);
+        }
+        
+        .timeline-header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 12px;
+            gap: 16px;
+        }
+        
+        .timeline-event-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--gray-900);
+            margin-bottom: 4px;
+        }
+        
+        .timeline-event-description {
+            font-size: 14px;
+            color: var(--gray-600);
+            line-height: 1.5;
+        }
+        
+        .timeline-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            align-items: center;
+            margin-top: 12px;
+            padding-top: 12px;
+            border-top: 1px solid var(--gray-100);
+        }
+        
+        .timeline-date {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 12px;
+            color: var(--gray-500);
+        }
+        
+        .timeline-user {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 12px;
+            color: var(--gray-500);
+        }
+        
+        .status-badge {
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        
+        /* Status Types */
+        .status-created {
+            background: var(--primary);
+            color: white;
+        }
+        .marker-created { background: var(--primary); color: white; }
+        
+        .status-forwarded {
+            background: var(--info);
+            color: white;
+        }
+        .marker-forwarded { background: var(--info); color: white; }
+        
+        .status-in-progress {
+            background: var(--warning);
+            color: white;
+        }
+        .marker-in-progress { background: var(--warning); color: white; }
+        
+        .status-completed {
+            background: var(--success);
+            color: white;
+        }
+        .marker-completed { background: var(--success); color: white; }
+        
+        .status-archived {
+            background: var(--gray-500);
+            color: white;
+        }
+        .marker-archived { background: var(--gray-500); color: white; }
+        
+        .status-cancelled {
+            background: var(--danger);
+            color: white;
+        }
+        .marker-cancelled { background: var(--danger); color: white; }
+        
+        .status-pending {
+            background: var(--gray-200);
+            color: var(--gray-700);
+        }
+        .marker-pending { background: var(--gray-300); color: var(--gray-700); }
+        
+        /* Attachments */
+        .timeline-attachments {
+            margin-top: 12px;
+            padding-top: 12px;
+            border-top: 1px solid var(--gray-100);
+        }
+        
+        .attachment-list {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        
+        .attachment-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 12px;
+            background: var(--gray-50);
+            border-radius: 8px;
+            font-size: 12px;
+            color: var(--gray-600);
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .timeline-container {
+                margin: 0 10px;
+                padding: 16px;
+            }
+            
+            .protocol-info {
+                grid-template-columns: 1fr;
+                gap: 12px;
+            }
+            
+            .timeline-header-content {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 8px;
+            }
+            
+            .timeline-meta {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 8px;
+            }
+        }
+        
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Current item highlight */
+        .timeline-item.current .timeline-content {
+            border-color: var(--primary);
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.15);
+        }
+        
+        .timeline-item.current .timeline-marker {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+    </style>
+</head>
+<body>
+    <div class="timeline-container">
+        <!-- Header -->
+        <div class="timeline-header">
+            <h2 class="timeline-title">
+                <i class="ri-timeline-view"></i>
+                Histórico do Protocolo
+            </h2>
+            <p class="timeline-subtitle">Acompanhe todas as movimentações e atualizações</p>
+            
+            <!-- Protocol Info Summary -->
+            <div class="protocol-info">
+                <div class="info-item">
+                    <span class="info-label">Número</span>
+                    <span class="info-value">2024-123456789</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Status Atual</span>
+                    <span class="info-value">Em Andamento</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Responsável</span>
+                    <span class="info-value">Setor Administrativo</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Prazo</span>
+                    <span class="info-value">15/09/2025</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Timeline -->
+        <div class="timeline-wrapper">
+            <div class="timeline">
+                
+                <!-- Item 1: Criação -->
+                <div class="timeline-item current">
+                    <div class="timeline-marker marker-created">
+                        <i class="ri-add-circle-fill"></i>
+                    </div>
+                    <div class="timeline-content">
+                        <div class="timeline-header-content">
+                            <div>
+                                <h3 class="timeline-event-title">Protocolo Criado</h3>
+                                <p class="timeline-event-description">
+                                    Protocolo de entrada registrado no sistema. Documento recebido do Ministério da Saúde sobre implementação de novas diretrizes sanitárias.
+                                </p>
+                            </div>
+                            <span class="status-badge status-created">Criado</span>
+                        </div>
+                        <div class="timeline-meta">
+                            <div class="timeline-date">
+                                <i class="ri-calendar-line"></i>
+                                06/09/2025 às 14:30
+                            </div>
+                            <div class="timeline-user">
+                                <i class="ri-user-line"></i>
+                                Marcelo Nunes
+                            </div>
+                        </div>
+                        <div class="timeline-attachments">
+                            <div class="attachment-list">
+                                <div class="attachment-item">
+                                    <i class="ri-file-pdf-line" style="color: #dc2626;"></i>
+                                    oficio_ms_001.pdf
+                                </div>
+                                <div class="attachment-item">
+                                    <i class="ri-image-line" style="color: #16a34a;"></i>
+                                    anexo_diretrizes.jpg
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Item 2: Encaminhamento -->
+                <div class="timeline-item">
+                    <div class="timeline-marker marker-forwarded">
+                        <i class="ri-send-plane-fill"></i>
+                    </div>
+                    <div class="timeline-content">
+                        <div class="timeline-header-content">
+                            <div>
+                                <h3 class="timeline-event-title">Encaminhado para Análise</h3>
+                                <p class="timeline-event-description">
+                                    Protocolo encaminhado para o Setor Administrativo para análise técnica e elaboração de parecer sobre a viabilidade de implementação.
+                                </p>
+                            </div>
+                            <span class="status-badge status-forwarded">Encaminhado</span>
+                        </div>
+                        <div class="timeline-meta">
+                            <div class="timeline-date">
+                                <i class="ri-calendar-line"></i>
+                                06/09/2025 às 15:45
+                            </div>
+                            <div class="timeline-user">
+                                <i class="ri-user-line"></i>
+                                Sistema Automático
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Item 3: Em Andamento -->
+                <div class="timeline-item">
+                    <div class="timeline-marker marker-in-progress">
+                        <i class="ri-hourglass-fill"></i>
+                    </div>
+                    <div class="timeline-content">
+                        <div class="timeline-header-content">
+                            <div>
+                                <h3 class="timeline-event-title">Análise Iniciada</h3>
+                                <p class="timeline-event-description">
+                                    Setor Administrativo iniciou a análise do documento. Prazo definido para conclusão: 15/09/2025. Prioridade: Normal.
+                                </p>
+                            </div>
+                            <span class="status-badge status-in-progress">Em Andamento</span>
+                        </div>
+                        <div class="timeline-meta">
+                            <div class="timeline-date">
+                                <i class="ri-calendar-line"></i>
+                                07/09/2025 às 09:15
+                            </div>
+                            <div class="timeline-user">
+                                <i class="ri-user-line"></i>
+                                Maria Silva - Setor Administrativo
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Item 4: Pendente (Próxima ação) -->
+                <div class="timeline-item">
+                    <div class="timeline-marker marker-pending">
+                        <i class="ri-time-line"></i>
+                    </div>
+                    <div class="timeline-content">
+                        <div class="timeline-header-content">
+                            <div>
+                                <h3 class="timeline-event-title">Aguardando Parecer Técnico</h3>
+                                <p class="timeline-event-description">
+                                    Protocolo aguarda conclusão do parecer técnico pelo Setor Administrativo. Próxima ação: Elaboração de relatório final.
+                                </p>
+                            </div>
+                            <span class="status-badge status-pending">Pendente</span>
+                        </div>
+                        <div class="timeline-meta">
+                            <div class="timeline-date">
+                                <i class="ri-calendar-line"></i>
+                                Previsão: 15/09/2025
+                            </div>
+                            <div class="timeline-user">
+                                <i class="ri-user-line"></i>
+                                Setor Administrativo
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Item 5: Futuro - Conclusão -->
+                <div class="timeline-item">
+                    <div class="timeline-marker marker-pending">
+                        <i class="ri-check-line"></i>
+                    </div>
+                    <div class="timeline-content">
+                        <div class="timeline-header-content">
+                            <div>
+                                <h3 class="timeline-event-title">Conclusão Prevista</h3>
+                                <p class="timeline-event-description">
+                                    Após análise, protocolo será finalizado com parecer e encaminhamento da resposta ao órgão solicitante.
+                                </p>
+                            </div>
+                            <span class="status-badge status-pending">Agendado</span>
+                        </div>
+                        <div class="timeline-meta">
+                            <div class="timeline-date">
+                                <i class="ri-calendar-line"></i>
+                                Previsão: 16/09/2025
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Funcionalidade para expandir/colapsar detalhes
+        document.querySelectorAll('.timeline-content').forEach(content => {
+            content.addEventListener('click', function() {
+                this.classList.toggle('expanded');
+            });
+        });
+        
+        // Simular atualizações em tempo real
+        function addTimelineEvent(title, description, status, user) {
+            const timeline = document.querySelector('.timeline');
+            const newItem = document.createElement('div');
+            newItem.className = 'timeline-item current';
+            newItem.innerHTML = `
+                <div class="timeline-marker marker-${status}">
+                    <i class="ri-notification-fill"></i>
+                </div>
+                <div class="timeline-content">
+                    <div class="timeline-header-content">
+                        <div>
+                            <h3 class="timeline-event-title">${title}</h3>
+                            <p class="timeline-event-description">${description}</p>
+                        </div>
+                        <span class="status-badge status-${status}">${status.charAt(0).toUpperCase() + status.slice(1)}</span>
+                    </div>
+                    <div class="timeline-meta">
+                        <div class="timeline-date">
+                            <i class="ri-calendar-line"></i>
+                            ${new Date().toLocaleString('pt-BR')}
+                        </div>
+                        <div class="timeline-user">
+                            <i class="ri-user-line"></i>
+                            ${user}
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            // Remove current class from other items
+            document.querySelectorAll('.timeline-item.current').forEach(item => {
+                item.classList.remove('current');
+            });
+            
+            timeline.insertBefore(newItem, timeline.firstChild);
+        }
+        
+        // Exemplo de uso (descomente para testar)
+        // setTimeout(() => {
+        //     addTimelineEvent(
+        //         'Nova Atualização', 
+        //         'Documento foi revisado e aprovado pelo setor responsável.', 
+        //         'completed', 
+        //         'João Santos'
+        //     );
+        // }, 3000);
+    </script>
+</body>
+</html>

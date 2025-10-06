@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Sistema de Protocolo Municipal</title>
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="app-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo">SP</div>
+                <div class="sidebar-title">Sistema Protocolo</div>
+                <button class="sidebar-toggle" onclick="toggleSidebar()">
+                    <i class="ri-menu-fold-line"></i>
+                </button>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <div class="nav-section-title">Principal</div>
+                    <a href="#" class="nav-item active">
+                        <i class="ri-dashboard-line"></i>
+                        <span class="nav-item-text">Dashboard</span>
+                    </a>
+                    <a href="#" class="nav-item">
+                        <i class="ri-file-add-line"></i>
+                        <span class="nav-item-text">Novo Protocolo</span>
+                    </a>
+                    <a href="#" class="nav-item">
+                        <i class="ri-search-line"></i>
+                        <span class="nav-item-text">Buscar Protocolos</span>
+                    </a>
+                </div>
+                
+                <div class="nav-section">
+                    <div class="nav-section-title">Movimentação</div>
+                    <a href="#" class="nav-item">
+                        <i class="ri-inbox-line"></i>
+                        <span class="nav-item-text">Caixa de Entrada</span>
+                        <span class="nav-badge">5</span>
+                    </a>
+                    <a href="#" class="nav-item">
+                        <i class="ri-send-plane-line"></i>
+                        <span class="nav-item-text">Movimentar</span>
+                    </a>
+                    <a href="#" class="nav-item">
+                        <i class="ri-timeline-view"></i>
+                        <span class="nav-item-text">Histórico</span>
+                    </a>
+                </div>
+                
+                <div class="nav-section">
+                    <div class="nav-section-title">Relatórios</div>
+                    <a href="#" class="nav-item">
+                        <i class="ri-bar-chart-line"></i>
+                        <span class="nav-item-text">Estatísticas</span>
+                    </a>
+                    <a href="#" class="nav-item">
+                        <i class="ri-file-chart-line"></i>
+                        <span class="nav-item-text">Relatórios</span>
+                    </a>
+                    <a href="#" class="nav-item">
+                        <i class="ri-download-line"></i>
+                        <span class="nav-item-text">Exportar</span>
+                    </a>
+                </div>
+                
+                <div class="nav-section">
+                    <div class="nav-section-title">Sistema</div>
+                    <a href="#" class="nav-item">
+                        <i class="ri-settings-line"></i>
+                        <span class="nav-item-text">Configurações</span>
+                    </a>
+                    <a href="#" class="nav-item">
+                        <i class="ri-user-line"></i>
+                        <span class="nav-item-text">Perfil</span>
+                    </a>
+                    <a href="#" class="nav-item">
+                        <i class="ri-logout-box-line"></i>
+                        <span class="nav-item-text">Sair</span>
+                    </a>
+                </div>
+            </nav>
+        </aside>
+        
+        <!-- Main Content -->
+        <main class="main-content dashboard-main">
+            <!-- Header -->
+            <header class="main-header">
+                <div class="header-container">
+                    <div class="header-left">
+                        <div class="header-info">
+                            <h1>Dashboard</h1>
+                            <p>Visão geral do sistema de protocolos</p>
+                        </div>
+                    </div>
+                    <div class="header-right">
+                        <div class="search-box">
+                            <i class="ri-search-line"></i>
+                            <input type="text" placeholder="Buscar protocolos...">
+                        </div>
+                        <button class="btn btn-primary">
+                            <i class="ri-add-line"></i>
+                            Novo Protocolo
+                        </button>
+                    </div>
+                </div>
+            </header>
+            
+            <!-- Dashboard Content -->
+            <div class="protocolo-container">
+                <!-- Quick Actions usando movement-type-cards -->
+                <div class="movement-type-cards quick-actions-grid">
+                    <div class="movement-card quick-action">
+                        <div class="card-icon">
+                            <i class="ri-file-add-line"></i>
+                        </div>
+                        <h3>Criar Protocolo</h3>
+                        <p>Registrar novo documento</p>
+                    </div>
+                    <div class="movement-card quick-action">
+                        <div class="card-icon">
+                            <i class="ri-send-plane-line"></i>
+                        </div>
+                        <h3>Movimentar</h3>
+                        <p>Despachar protocolos</p>
+                    </div>
+                    <div class="movement-card quick-action">
+                        <div class="card-icon">
+                            <i class="ri-search-line"></i>
+                        </div>
+                        <h3>Consultar</h3>
+                        <p>Buscar protocolos</p>
+                    </div>
+                    <div class="movement-card quick-action">
+                        <div class="card-icon">
+                            <i class="ri-file-chart-line"></i>
+                        </div>
+                        <h3>Relatórios</h3>
+                        <p>Gerar relatórios</p>
+                    </div>
+                </div>
+                
+                <!-- Stats usando form-grid -->
+                <div class="form-grid stats-grid">
+                    <div class="form-container stat-card primary">
+                        <div class="protocolo-form">
+                            <div class="stat-header">
+                                <div class="stat-title">Total de Protocolos</div>
+                                <div class="card-icon stat-icon">
+                                    <i class="ri-file-text-line"></i>
+                                </div>
+                            </div>
+                            <div class="stat-value">1,247</div>
+                            <div class="stat-change positive">
+                                <i class="ri-arrow-up-line"></i>
+                                12% este mês
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-container stat-card success">
+                        <div class="protocolo-form">
+                            <div class="stat-header">
+                                <div class="stat-title">Finalizados</div>
+                                <div class="card-icon stat-icon">
+                                    <i class="ri-check-double-line"></i>
+                                </div>
+                            </div>
+                            <div class="stat-value">956</div>
+                            <div class="stat-change positive">
+                                <i class="ri-arrow-up-line"></i>
+                                8% este mês
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-container stat-card warning">
+                        <div class="protocolo-form">
+                            <div class="stat-header">
+                                <div class="stat-title">Em Andamento</div>
+                                <div class="card-icon stat-icon">
+                                    <i class="ri-hourglass-line"></i>
+                                </div>
+                            </div>
+                            <div class="stat-value">243</div>
+                            <div class="stat-change positive">
+                                <i class="ri-arrow-up-line"></i>
+                                15% este mês
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-container stat-card danger">
+                        <div class="protocolo-form">
+                            <div class="stat-header">
+                                <div class="stat-title">Pendentes</div>
+                                <div class="card-icon stat-icon">
+                                    <i class="ri-alert-line"></i>
+                                </div>
+                            </div>
+                            <div class="stat-value">48</div>
+                            <div class="stat-change negative">
+                                <i class="ri-arrow-down-line"></i>
+                                5% este mês
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Main Dashboard usando form-grid -->
+                <div class="form-grid dashboard-grid">
+                    <!-- Chart Section -->
+                    <div class="form-container chart-section">
+                        <div class="protocolo-form">
+                            <div class="step-header">
+                                <h2>
+                                    <i class="ri-bar-chart-line"></i>
+                                    Protocolos por Mês
+                                </h2>
+                                <button class="btn btn-secondary">
+                                    <i class="ri-download-line"></i>
+                                    Exportar
+                                </button>
+                            </div>
+                            <div class="chart-container">
+                                <div class="chart-placeholder">
+                                    <i class="ri-bar-chart-line"></i>
+                                    <div>Gráfico de Protocolos por Mês</div>
+                                    <small>Aqui seria integrado Chart.js</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Recent Protocols usando review-section -->
+                    <div class="form-container">
+                        <div class="protocolo-form">
+                            <div class="step-header">
+                                <h2>
+                                    <i class="ri-time-line"></i>
+                                    Protocolos Recentes
+                                </h2>
+                                <button class="btn btn-outline">Ver Todos</button>
+                            </div>
+                            
+                            <div class="review-section protocols-list">
+                                <div class="review-group protocol-item">
+                                    <h3>2024-123456789</h3>
+                                    <div class="review-item">
+                                        <div class="review-label">Assunto</div>
+                                        <div class="review-value">Diretrizes Sanitárias Municipais</div>
+                                    </div>
+                                    <div class="review-item">
+                                        <div class="review-label">Status</div>
+                                        <div class="review-value">
+                                            <span class="protocol-status progress">Em Andamento</span>
+                                        </div>
+                                    </div>
+                                    <div class="review-item">
+                                        <div class="review-label">Data</div>
+                                        <div class="review-value">06/09/2025 14:30</div>
+                                    </div>
+                                </div>
+                                
+                                <div class="review-group protocol-item">
+                                    <h3>2024-123456788</h3>
+                                    <div class="review-item">
+                                        <div class="review-label">Assunto</div>
+                                        <div class="review-value">Solicitação de Licença Ambiental</div>
+                                    </div>
+                                    <div class="review-item">
+                                        <div class="review-label">Status</div>
+                                        <div class="review-value">
+                                            <span class="protocol-status pending">Pendente</span>
+                                        </div>
+                                    </div>
+                                    <div class="review-item">
+                                        <div class="review-label">Data</div>
+                                        <div class="review-value">05/09/2025 16:45</div>
+                                    </div>
+                                </div>
+                                
+                                <div class="review-group protocol-item">
+                                    <h3>2024-123456787</h3>
+                                    <div class="review-item">
+                                        <div class="review-label">Assunto</div>
+                                        <div class="review-value">Aprovação de Projeto Urbano</div>
+                                    </div>
+                                    <div class="review-item">
+                                        <div class="review-label">Status</div>
+                                        <div class="review-value">
+                                            <span class="protocol-status completed">Finalizado</span>
+                                        </div>
+                                    </div>
+                                    <div class="review-item">
+                                        <div class="review-label">Data</div>
+                                        <div class="review-value">04/09/2025 09:15</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <script src="js/all-in-one.js"></script>
+  
+</body>
+</html>

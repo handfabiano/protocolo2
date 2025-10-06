@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movimentação de Protocolo</title>
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    <style>
+        /* Apenas estilos específicos que não existem no seu CSS */
+        .protocol-summary {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: var(--radius-lg);
+            padding: var(--space-5);
+            margin-top: var(--space-4);
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: var(--space-4);
+        }
+        
+        .summary-item {
+            text-align: center;
+        }
+        
+        .summary-label {
+            font-size: var(--font-size-xs);
+            opacity: 0.8;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: var(--space-1);
+        }
+        
+        .summary-value {
+            font-size: var(--font-size-base);
+            font-weight: 600;
+        }
+        
+        .movement-header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: var(--white);
+            padding: var(--space-8);
+            text-align: center;
+        }
+        
+        .section-title {
+            font-size: var(--font-size-xl);
+            font-weight: 600;
+            color: var(--gray-900);
+            margin-bottom: var(--space-4);
+            display: flex;
+            align-items: center;
+            gap: var(--space-2);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="main-header">
+        <div class="header-container">
+            <div class="header-left">
+                <img src="https://via.placeholder.com/60x60?text=M" alt="Logo Município" class="logo-municipio">
+                <div class="header-info">
+                    <h1>Movimentação de Protocolo</h1>
+                    <p>Adicionar despachos e atualizações</p>
+                </div>
+            </div>
+            <div class="header-right">
+                <div class="vereador-info">
+                    <div class="vereador-nome">Marcelo Nunes</div>
+                    <div class="vereador-cargo">Vereador</div>
+                </div>
+                <img src="https://via.placeholder.com/60x60?text=V" alt="Logo Vereador" class="logo-vereador">
+            </div>
+        </div>
+    </header>
+
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="protocolo-container">
+            
+            <!-- Protocol Summary Header -->
+            <div class="form-container">
+                <div class="movement-header">
+                    <h1>Movimentação de Protocolo</h1>
+                    <p>Adicione despachos, encaminhamentos e atualizações</p>
+                    
+                    <!-- Protocol Summary -->
+                    <div class="protocol-summary">
+                        <div class="summary-item">
+                            <div class="summary-label">Número</div>
+                            <div class="summary-value">2024-123456789</div>
+                        </div>
+                        <div class="summary-item">
+                            <div class="summary-label">Assunto</div>
+                            <div class="summary-value">Diretrizes Sanitárias</div>
+                        </div>
+                        <div class="summary-item">
+                            <div class="summary-label">Status Atual</div>
+                            <div class="summary-value">Em Andamento</div>
+                        </div>
+                        <div class="summary-item">
+                            <div class="summary-label">Responsável</div>
+                            <div class="summary-value">Setor Administrativo</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Movement Form -->
+                <form id="movementForm" class="protocolo-form">
+                    
+                    <!-- Tipo de Movimentação -->
+                    <div class="step-header">
+                        <h2 class="section-title">
+                            <i class="ri-exchange-line"></i>
+                            Tipo de Movimentação
+                        </h2>
+                    </div>
+                    
+                    <div class="movement-type-cards">
+                        <!-- Despacho -->
+                        <div class="movement-card">
+                            <div class="card-radio">
+                                <input type="radio" name="tipoMovimento" value="despacho" id="tipo-despacho">
+                            </div>
+                            <div class="card-icon">
+                                <i class="ri-edit-box-line"></i>
+                            </div>
+                            <h3>Despacho</h3>
+                            <p>Adicionar parecer, análise ou orientação sobre o protocolo</p>
+                        </div>
+                        
+                        <!-- Encaminhamento -->
+                        <div class="movement-card">
+                            <div class="card-radio">
+                                <input type="radio" name="tipoMovimento" value="encaminhamento" id="tipo-encaminhamento">
+                            </div>
+                            <div class="card-icon">
+                                <i class="ri-send-plane-line"></i>
+                            </div>
+                            <h3>Encaminhamento</h3>
+                            <p>Encaminhar protocolo para outro setor ou pessoa</p>
+                        </div>
+                        
+                        <!-- Conclusão -->
+                        <div class="movement-card">
+                            <div class="card-radio">
+                                <input type="radio" name="tipoMovimento" value="conclusao" id="tipo-conclusao">
+                            </div>
+                            <div class="card-icon">
+                                <i class="ri-check-double-line"></i>
+                            </div>
+                            <h3>Conclusão</h3>
+                            <p>Finalizar protocolo com parecer final ou resposta</p>
+                        </div>
+                        
+                        <!-- Arquivamento -->
+                        <div class="movement-card">
+                            <div class="card-radio">
+                                <input type="radio" name="tipoMovimento" value="arquivamento" id="tipo-arquivamento">
+                            </div>
+                            <div class="card-icon">
+                                <i class="ri-archive-line"></i>
+                            </div>
+                            <h3>Arquivamento</h3>
+                            <p>Arquivar protocolo por conclusão ou perda de objeto</p>
+                        </div>
+                        
+                        <!-- Devolução -->
+                        <div class="movement-card">
+                            <div class="card-radio">
+                                <input type="radio" name="tipoMovimento" value="devolucao" id="tipo-devolucao">
+                            </div>
+                            <div class="card-icon">
+                                <i class="ri-reply-line"></i>
+                            </div>
+                            <h3>Devolução</h3>
+                            <p>Devolver protocolo por incompetência ou necessidade de complementação</p>
+                        </div>
+                        
+                        <!-- Cancelamento -->
+                        <div class="movement-card">
+                            <div class="card-radio">
+                                <input type="radio" name="tipoMovimento" value="cancelamento" id="tipo-cancelamento">
+                            </div>
+                            <div class="card-icon">
+                                <i class="ri-close-circle-line"></i>
+                            </div>
+                            <h3>Cancelamento</h3>
+                            <p>Cancelar protocolo por erro ou solicitação do interessado</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Detalhes da Movimentação -->
+                    <div class="step-header">
+                        <h2 class="section-title">
+                            <i class="ri-file-text-line"></i>
+                            Detalhes da Movimentação
+                        </h2>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="justificativa" class="form-label">
+                            Justificativa/Parecer <span class="required">*</span>
+                        </label>
+                        <textarea id="justificativa" name="justificativa" class="form-control" rows="4" 
+                                  placeholder="Descreva a justificativa, parecer ou motivo da movimentação..." 
+                                  maxlength="500" required></textarea>
+                        <div class="char-counter">
+                            <span class="current">0</span>/<span class="max">500</span>
+                        </div>
+                        <div class="error-message">Informe a justificativa</div>
+                    </div>
+                    
+                    <!-- Campos Condicionais para Encaminhamento -->
+                    <div class="dependent-fields" id="encaminhamentoFields">
+                        <div class="providencia-header">
+                            <h3>Dados do Encaminhamento</h3>
+                        </div>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="destinatario" class="form-label">
+                                    Destinatário <span class="required">*</span>
+                                </label>
+                                <select id="destinatario" name="destinatario" class="form-control">
+                                    <option value="">Selecione o destinatário...</option>
+                                    <option value="setor-administrativo">Setor Administrativo</option>
+                                    <option value="setor-juridico">Setor Jurídico</option>
+                                    <option value="setor-obras">Setor de Obras</option>
+                                    <option value="setor-saude">Setor de Saúde</option>
+                                    <option value="gabinete-prefeito">Gabinete do Prefeito</option>
+                                    <option value="secretaria-educacao">Secretaria de Educação</option>
+                                </select>
+                                <div class="error-message">Selecione o destinatário</div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="prazoResposta" class="form-label">Prazo para Resposta</label>
+                                <input type="date" id="prazoResposta" name="prazoResposta" class="form-control">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Campos Condicionais para Conclusão -->
+                    <div class="dependent-fields" id="conclusaoFields">
+                        <div class="providencia-header">
+                            <h3>Dados da Conclusão</h3>
+                        </div>
+                        <div class="form-group">
+                            <label for="tipoResposta" class="form-label">Tipo de Resposta</label>
+                            <select id="tipoResposta" name="tipoResposta" class="form-control">
+                                <option value="">Selecione...</option>
+                                <option value="deferido">Deferido</option>
+                                <option value="indeferido">Indeferido</option>
+                                <option value="parcialmente-deferido">Parcialmente Deferido</option>
+                                <option value="arquivado">Arquivado</option>
+                                <option value="informativo">Apenas Informativo</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <!-- Prioridade -->
+                    <div class="step-header">
+                        <h2 class="section-title">
+                            <i class="ri-speed-line"></i>
+                            Prioridade
+                        </h2>
+                    </div>
+                    
+                    <div class="urgency-options">
+                        <div class="urgency-option">
+                            <input type="radio" name="prioridade" value="baixa" id="prioridade-baixa" checked>
+                            <label for="prioridade-baixa" class="urgency-normal">Baixa</label>
+                        </div>
+                        <div class="urgency-option">
+                            <input type="radio" name="prioridade" value="normal" id="prioridade-normal">
+                            <label for="prioridade-normal" class="urgency-normal">Normal</label>
+                        </div>
+                        <div class="urgency-option">
+                            <input type="radio" name="prioridade" value="alta" id="prioridade-alta">
+                            <label for="prioridade-alta" class="urgency-urgent">Alta</label>
+                        </div>
+                        <div class="urgency-option">
+                            <input type="radio" name="prioridade" value="urgente" id="prioridade-urgente">
+                            <label for="prioridade-urgente" class="urgency-critical">Urgente</label>
+                        </div>
+                    </div>
+                    
+                    <!-- Anexos -->
+                    <div class="file-upload-section">
+                        <div class="step-header">
+                            <h2 class="section-title">
+                                <i class="ri-attachment-line"></i>
+                                Documentos Anexos
+                            </h2>
+                        </div>
+                        
+                        <div class="file-upload-area" id="fileUploadArea">
+                            <div class="upload-content">
+                                <div class="upload-icon">
+                                    <i class="ri-upload-cloud-2-line"></i>
+                                </div>
+                                <h3>Adicionar Documentos</h3>
+                                <p>Arraste arquivos aqui ou clique para selecionar</p>
+                                <button type="button" class="btn btn-secondary">
+                                    <i class="ri-file-add-line"></i>
+                                    Selecionar Arquivos
+                                </button>
+                                <input type="file" class="file-upload-input" multiple accept=".pdf,.doc,.docx,.jpg,.jpeg,.png,.txt">
+                            </div>
+                            
+                            <div class="upload-info">
+                                <p><strong>Formatos aceitos:</strong> PDF, DOC, DOCX, JPG, PNG, TXT</p>
+                                <p><strong>Tamanho máximo:</strong> 10MB por arquivo</p>
+                            </div>
+                        </div>
+                        
+                        <div class="file-list" id="fileList">
+                            <!-- Lista de arquivos será inserida aqui via JavaScript -->
+                        </div>
+                    </div>
+                    
+                    <!-- Actions -->
+                    <div class="form-navigation">
+                        <button type="button" class="btn btn-secondary">
+                            <i class="ri-arrow-left-line"></i>
+                            Voltar
+                        </button>
+                        
+                        <button type="submit" class="btn btn-primary">
+                            <i class="ri-check-line"></i>
+                            Registrar Movimentação
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-content">
+            <div class="loading-spinner"></div>
+            <p>Processando movimentação...</p>
+        </div>
+    </div>
+
+    <!-- Container para notificações -->
+    <div id="notificationContainer"></div>
+
+    <!-- Scripts -->
+    <script src="js/navigation-system.js"></script>
+    <script>
+        // JavaScript simples e independente para o formulário de movimentação
+        document.addEventListener('DOMContentLoaded', function() {
+            
+            // Sistema de notificações simples
+            function showNotification(message, type = 'success') {
+                const notification = document.createElement('div');
+                notification.style.cssText = `
+                    position: fixed;
+                    top: 20px;
+                    right: 20px;
+                    background: ${type === 'success' ? '#10b981' : '#ef4444'};
+                    color: white;
+                    padding: 16px 24px;
+                    border-radius: 8px;
+                    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+                    z-index: 1000;
+                    font-weight: 600;
+                    max-width: 400px;
+                    transform: translateX(100%);
+                    transition: transform 0.3s ease;
+                `;
+                notification.textContent = message;
+                
+                document.body.appendChild(notification);
+                
+                setTimeout(() => {
+                    notification.style.transform = 'translateX(0)';
+                }, 10);
+                
+                setTimeout(() => {
+                    notification.style.transform = 'translateX(100%)';
+                    setTimeout(() => {
+                        if (notification.parentNode) {
+                            notification.parentNode.removeChild(notification);
+                        }
+                    }, 300);
+                }, 3000);
+            }
+            
+            // Controle de seleção de cards de movimento
+            const movementCards = document.querySelectorAll('.movement-card');
+            const movementRadios = document.querySelectorAll('input[name="tipoMovimento"]');
+            
+            // Click nos cards
+            movementCards.forEach(card => {
+                card.addEventListener('click', function() {
+                    const radio = this.querySelector('input[type="radio"]');
+                    if (radio) {
+                        radio.checked = true;
+                        updateCardSelection();
+                        handleMovementTypeChange(radio.value);
+                    }
+                });
+            });
+            
+            // Change nos radios
+            movementRadios.forEach(radio => {
+                radio.addEventListener('change', function() {
+                    updateCardSelection();
+                    handleMovementTypeChange(this.value);
+                });
+            });
+            
+            function updateCardSelection() {
+                movementCards.forEach(card => {
+                    card.classList.remove('selected');
+                });
+                
+                const checkedRadio = document.querySelector('input[name="tipoMovimento"]:checked');
+                if (checkedRadio) {
+                    checkedRadio.closest('.movement-card').classList.add('selected');
+                }
+            }
+            
+            function handleMovementTypeChange(type) {
+                const encaminhamentoFields = document.getElementById('encaminhamentoFields');
+                const conclusaoFields = document.getElementById('conclusaoFields');
+                
+                // Esconder todos os campos dependentes
+                if (encaminhamentoFields) encaminhamentoFields.classList.remove('active');
+                if (conclusaoFields) conclusaoFields.classList.remove('active');
+                
+                // Mostrar campos específicos
+                if (type === 'encaminhamento' && encaminhamentoFields) {
+                    encaminhamentoFields.classList.add('active');
+                } else if (type === 'conclusao' && conclusaoFields) {
+                    conclusaoFields.classList.add('active');
+                }
+            }
+            
+            // Contador de caracteres
+            const textarea = document.getElementById('justificativa');
+            const charCounter = document.querySelector('.char-counter .current');
+            
+            if (textarea && charCounter) {
+                textarea.addEventListener('input', function() {
+                    const current = this.value.length;
+                    charCounter.textContent = current;
+                    
+                    const counter = this.parentElement.querySelector('.char-counter');
+                    counter.classList.remove('warning', 'danger');
+                    
+                    if (current > 450) {
+                        counter.classList.add('danger');
+                    } else if (current > 350) {
+                        counter.classList.add('warning');
+                    }
+                });
+            }
+            
+            // Upload de arquivos básico
+            const fileUploadArea = document.getElementById('fileUploadArea');
+            const fileInput = fileUploadArea?.querySelector('.file-upload-input');
+            const selectButton = fileUploadArea?.querySelector('.btn');
+            const fileList = document.getElementById('fileList');
+            
+            if (selectButton && fileInput) {
+                selectButton.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    fileInput.click();
+                });
+                
+                fileUploadArea.addEventListener('click', function(e) {
+                    if (e.target === this || e.target.closest('.upload-content')) {
+                        fileInput.click();
+                    }
+                });
+                
+                fileInput.addEventListener('change', function() {
+                    handleFiles(this.files);
+                });
+                
+                // Drag and drop
+                ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+                    fileUploadArea.addEventListener(eventName, function(e) {
+                        e.preventDefault();
+                        e.stopPropagation();
+                    });
+                });
+                
+                ['dragenter', 'dragover'].forEach(eventName => {
+                    fileUploadArea.addEventListener(eventName, function() {
+                        this.classList.add('drag-over');
+                    });
+                });
+                
+                ['dragleave', 'drop'].forEach(eventName => {
+                    fileUploadArea.addEventListener(eventName, function() {
+                        this.classList.remove('drag-over');
+                    });
+                });
+                
+                fileUploadArea.addEventListener('drop', function(e) {
+                    handleFiles(e.dataTransfer.files);
+                });
+            }
+            
+            function handleFiles(files) {
+                if (!fileList) return;
+                
+                Array.from(files).forEach(file => {
+                    const fileItem = document.createElement('div');
+                    fileItem.className = 'file-item';
+                    fileItem.innerHTML = `
+                        <div class="file-name">
+                            <i class="ri-file-line" style="color: var(--primary);"></i>
+                            <div class="file-info">
+                                <strong>${file.name}</strong>
+                                <small>${(file.size / 1024 / 1024).toFixed(2)} MB</small>
+                            </div>
+                        </div>
+                        <div class="file-actions">
+                            <button type="button" class="file-remove">
+                                <i class="ri-close-line"></i>
+                            </button>
+                        </div>
+                    `;
+                    
+                    fileItem.querySelector('.file-remove').addEventListener('click', function() {
+                        fileItem.remove();
+                    });
+                    
+                    fileList.appendChild(fileItem);
+                });
+            }
+            
+            // Submit do formulário
+            const form = document.getElementById('movementForm');
+            if (form) {
+                form.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    
+                    const tipoMovimento = document.querySelector('input[name="tipoMovimento"]:checked');
+                    const justificativa = document.getElementById('justificativa').value.trim();
+                    
+                    if (!tipoMovimento) {
+                        showNotification('Selecione o tipo de movimentação', 'error');
+                        return;
+                    }
+                    
+                    if (!justificativa) {
+                        showNotification('Preencha a justificativa', 'error');
+                        return;
+                    }
+                    
+                    showNotification('Movimentação registrada com sucesso!', 'success');
+                });
+            }
+        });
+    </script>
+</body>
+</html>

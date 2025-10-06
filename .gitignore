@@ -1,0 +1,48 @@
+# Ambiente
+.env
+.env.backup
+.env.production
+
+# Composer
+/vendor/
+composer.lock
+
+# Logs
+/logs/*.log
+!/logs/.gitkeep
+
+# Cache
+/cache/*
+!/cache/.gitkeep
+
+# Uploads
+/uploads/*
+!/uploads/.gitkeep
+
+# Backups
+/backups/*
+!/backups/.gitkeep
+
+# Temporários
+/temp/*
+!/temp/.gitkeep
+
+# Sistema
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+
+# IDEs
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace.env
+node_modules
+dist
+build
+.next
+out
+.DS_Store
+coverage

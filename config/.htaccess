@@ -1,0 +1,4 @@
+# config/.htaccess
+<Files "database.php">
+    Require all denied
+</Files>

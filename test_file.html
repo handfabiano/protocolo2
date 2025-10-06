@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teste - Sistema de Protocolo</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #f5f7f9;
+        }
+        .test-section {
+            background: white;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .success { border-left: 4px solid #10b981; }
+        .error { border-left: 4px solid #ef4444; }
+        .test-result {
+            margin: 10px 0;
+            padding: 10px;
+            border-radius: 4px;
+        }
+        .pass {
+            background: #dcfce7;
+            color: #166534;
+        }
+        .fail {
+            background: #fef2f2;
+            color: #dc2626;
+        }
+        button {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        button:hover {
+            background: #1d4ed8;
+        }
+        #console-output {
+            background: #1f2937;
+            color: #f9fafb;
+            padding: 15px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+            max-height: 300px;
+            overflow-y: auto;
+            white-space: pre-wrap;
+        }
+    </style>
+</head>
+<body>
+    <h1>🧪 Diagnóstico do Sistema de Protocolo Municipal</h1>
+    
+    <div class="test-section">
+        <h2>📋 Informações do Ambiente</h2>
+        <div id="environment-info"></div>
+    </div>
+    
+    <div class="test-section">
+        <h2>📁 Teste de Arquivos</h2>
+        <div id="file-tests"></div>
+        <button onclick="testFiles()">🔍 Testar Arquivos</button>
+    </div>
+    
+    <div class="test-section">
+        <h2>🔧 Teste de JavaScript</h2>
+        <div id="js-tests"></div>
+        <button onclick="testJavaScript()">⚡ Testar JavaScript</button>
+    </div>
+    
+    <div class="test-section">
+        <h2>🌐 Teste de Configuração</h2>
+        <div id="config-tests"></div>
+        <button onclick="testConfig()">⚙️ Testar Configuração</button>
+    </div>
+    
+    <div class="test-section">
+        <h2>📊 Console de Debug</h2>
+        <button onclick="clearConsole()">🗑️ Limpar</button>
+        <button onclick="runFullDiagnostic()">🔍 Diagnóstico Completo</button>
+        <div id="console-output"></div>
+    </div>
+
+    <script>
+        // Sistema de log para debug
+        const debugConsole = document.getElementById('console-output');
+        
+        function log(message, type = 'info') {
+            const timestamp = new Date().toLocaleTimeString();
+            const prefix = {
+                'info': '[INFO]',
+                'error': '[ERRO]',
+                'success': '[OK]',
+                'warning': '[AVISO]'
+            }[type] || '[INFO]';
+            
+            debugConsole.textContent += `${timestamp} ${prefix} ${message}\n`;
+            debugConsole.scrollTop = debugConsole.scrollHeight;
+            console.log(`${prefix} ${message}`);
+        }
+        
+        function clearConsole() {
+            debugConsole.textContent = '';
+        }
+        
+        // Mostrar informações do ambiente
+        function showEnvironmentInfo() {
+            const info = document.getElementById('environment-info');
+            const envData = {
+                'URL Atual': window.location.href,
+                'User Agent': navigator.userAgent,
+                'Protocolo': window.location.protocol,
+                'Host': window.location.host,
+                'Porta': window.location.port || 'Padrão',
+                'Pathname': window.location.pathname
+            };
+            
+            let html = '';
+            for (const [key, value] of Object.entries(envData)) {
+                html += `<p><strong>${key}:</strong> ${value}</p>`;
+            }
+            info.innerHTML = html;
+        }
+        
+        // Testar se arquivos existem
+        async function testFiles() {
+            const fileTests = document.getElementById('file-tests');
+            fileTests.innerHTML = '<p>🔄 Testando arquivos...</p>';
+            
+            const requiredFiles = [
+                'css/styles.css',
+                'js/config.js',
+                'js/utils.js',
+                'js/validation.js',
+                'js/file-handler.js',
+                'js/form-steps.js',
+                'js/protocol-search.js',
+                'js/api-integration.js',
+                'js/main.js',
+                'assets/logo-municipio.svg',
+                'assets/logo-vereador.svg'
+            ];
+            
+            let html = '';
+            let allFilesExist = true;
+            
+            for (const file of requiredFiles) {
+                try {
+                    const response = await fetch(file, { method: 'HEAD' });
+                    const exists = response.ok;
+                    const className = exists ? 'pass' : 'fail';
+                    const icon = exists ? '✅' : '❌';
+                    
+                    html += `<div class="test-result ${className}">${icon} ${file}</div>`;
+                    
+                    if (!exists) {
+                        allFilesExist = false;
+                        log(`Arquivo não encontrado: ${file}`, 'error');
+                    } else {
+                        log(`Arquivo encontrado: ${file}`, 'success');
+                    }
+                } catch (error) {
+                    html += `<div class="test-result fail">❌ ${file} (Erro: ${error.message})</div>`;
+                    allFilesExist = false;
+                    log(`Erro ao testar ${file}: ${error.message}`, 'error');
+                }
+            }
+            
+            if (allFilesExist) {
+                html += '<div class="test-result pass">🎉 Todos os arquivos foram encontrados!</div>';
+                log('Todos os arquivos necessários estão presentes', 'success');
+            } else {
+                html += '<div class="test-result fail">⚠️ Alguns arquivos estão faltando</div>';
+                log('Arquivos faltando detectados', 'error');
+            }
+            
+            fileTests.innerHTML = html;
+        }
+        
+        // Testar carregamento de JavaScript
+        async function testJavaScript() {
+            const jsTests = document.getElementById('js-tests');
+            jsTests.innerHTML = '<p>🔄 Testando JavaScript...</p>';
+            
+            let html = '';
+            let errors = [];
+            
+            // Testar se objetos globais existem
+            const expectedGlobals = ['CONFIG', 'Utils', 'FormValidator', 'FileHandler'];
+            
+            for (const globalVar of expectedGlobals) {
+                const exists = window[globalVar] !== undefined;
+                const className = exists ? 'pass' : 'fail';
+                const icon = exists ? '✅' : '❌';
+                
+                html += `<div class="test-result ${className}">${icon} window.${globalVar}</div>`;
+                
+                if (!exists) {
+                    errors.push(`Variável global ${globalVar} não encontrada`);
+                    log(`Variável global não encontrada: ${globalVar}`, 'error');
+                } else {
+                    log(`Variável global encontrada: ${globalVar}`, 'success');
+                }
+            }
+            
+            // Testar erros JavaScript
+            const originalError = window.onerror;
+            let jsErrors = [];
+            
+            window.onerror = function(msg, url, line, col, error) {
+                jsErrors.push({msg, url, line, col, error});
+                return false;
+            };
+            
+            // Carregar um script de teste
+            try {
+                const script = document.createElement('script');
+                script.src = 'js/config.js';
+                script.onload = () => {
+                    log('config.js carregado com sucesso', 'success');
+                };
+                script.onerror = () => {
+                    log('Erro ao carregar config.js', 'error');
+                };
+                document.head.appendChild(script);
+            } catch (error) {
+                errors.push(`Erro ao carregar scripts: ${error.message}`);
+                log(`Erro ao carregar scripts: ${error.message}`, 'error');
+            }
+            
+            if (errors.length === 0) {
+                html += '<div class="test-result pass">🎉 JavaScript funcionando corretamente!</div>';
+            } else {
+                html += '<div class="test-result fail">⚠️ Problemas JavaScript detectados</div>';
+                errors.forEach(error => {
+                    html += `<div class="test-result fail">• ${error}</div>`;
+                });
+            }
+            
+            jsTests.innerHTML = html;
+            window.onerror = originalError;
+        }
+        
+        // Testar configuração
+        function testConfig() {
+            const configTests = document.getElementById('config-tests');
+            configTests.innerHTML = '<p>🔄 Testando configuração...</p>';
+            
+            let html = '';
+            
+            // Verificar localStorage
+            try {
+                localStorage.setItem('test', 'test');
+                localStorage.removeItem('test');
+                html += '<div class="test-result pass">✅ localStorage funcionando</div>';
+                log('localStorage está funcionando', 'success');
+            } catch (error) {
+                html += '<div class="test-result fail">❌ localStorage com problemas</div>';
+                log(`localStorage com problemas: ${error.message}`, 'error');
+            }
+            
+            // Verificar fetch API
+            if (window.fetch) {
+                html += '<div class="test-result pass">✅ Fetch API disponível</div>';
+                log('Fetch API está disponível', 'success');
+            } else {
+                html += '<div class="test-result fail">❌ Fetch API não disponível</div>';
+                log('Fetch API não está disponível', 'error');
+            }
+            
+            // Verificar CSS
+            const testElement = document.createElement('div');
+            testElement.style.display = 'grid';
+            if (testElement.style.display === 'grid') {
+                html += '<div class="test-result pass">✅ CSS Grid suportado</div>';
+                log('CSS Grid é suportado', 'success');
+            } else {
+                html += '<div class="test-result fail">❌ CSS Grid não suportado</div>';
+                log('CSS Grid não é suportado', 'warning');
+            }
+            
+            configTests.innerHTML = html;
+        }
+        
+        // Executar diagnóstico completo
+        async function runFullDiagnostic() {
+            log('=== INICIANDO DIAGNÓSTICO COMPLETO ===', 'info');
+            log('Testando arquivos...', 'info');
+            await testFiles();
+            
+            setTimeout(() => {
+                log('Testando JavaScript...', 'info');
+                testJavaScript();
+            }, 1000);
+            
+            setTimeout(() => {
+                log('Testando configuração...', 'info');
+                testConfig();
+                log('=== DIAGNÓSTICO COMPLETO FINALIZADO ===', 'info');
+            }, 2000);
+        }
+        
+        // Inicializar página
+        document.addEventListener('DOMContentLoaded', function() {
+            showEnvironmentInfo();
+            log('Página de diagnóstico carregada', 'success');
+            log('Execute os testes para identificar problemas', 'info');
+        });
+    </script>
+</body>
+</html>

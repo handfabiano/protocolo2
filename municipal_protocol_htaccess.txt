@@ -1,0 +1,250 @@
+# Sistema de Protocolo Municipal - Configuração Apache
+# Arquivo .htaccess para otimização e segurança
+
+# ========================================
+# Configurações de Cache
+# ========================================
+
+<IfModule mod_expires.c>
+    ExpiresActive On
+    
+    # Cache de imagens por 1 mês
+    ExpiresByType image/svg+xml "access plus 1 month"
+    ExpiresByType image/png "access plus 1 month"
+    ExpiresByType image/jpg "access plus 1 month"
+    ExpiresByType image/jpeg "access plus 1 month"
+    ExpiresByType image/ico "access plus 1 month"
+    
+    # Cache de CSS e JS por 1 semana
+    ExpiresByType text/css "access plus 1 week"
+    ExpiresByType application/javascript "access plus 1 week"
+    ExpiresByType text/javascript "access plus 1 week"
+    
+    # Cache de HTML por 1 hora
+    ExpiresByType text/html "access plus 1 hour"
+    
+    # Cache de fontes por 1 mês
+    ExpiresByType font/woff2 "access plus 1 month"
+    ExpiresByType font/woff "access plus 1 month"
+    ExpiresByType application/font-woff "access plus 1 month"
+</IfModule>
+
+# ========================================
+# Compressão GZIP
+# ========================================
+
+<IfModule mod_deflate.c>
+    # Comprimir HTML, CSS, JavaScript, Text, XML
+    AddOutputFilterByType DEFLATE text/plain
+    AddOutputFilterByType DEFLATE text/html
+    AddOutputFilterByType DEFLATE text/xml
+    AddOutputFilterByType DEFLATE text/css
+    AddOutputFilterByType DEFLATE application/xml
+    AddOutputFilterByType DEFLATE application/xhtml+xml
+    AddOutputFilterByType DEFLATE application/rss+xml
+    AddOutputFilterByType DEFLATE application/javascript
+    AddOutputFilterByType DEFLATE application/x-javascript
+    AddOutputFilterByType DEFLATE text/javascript
+    AddOutputFilterByType DEFLATE application/json
+</IfModule>
+
+# ========================================
+# Configurações de Segurança
+# ========================================
+
+# Ocultar informações do servidor
+ServerSignature Off
+
+# Prevenir acesso a arquivos sensíveis
+<FilesMatch "(\.(bak|config|sql|fla|psd|ini|log|sh|inc|swp|dist)|~)$">
+    Require all denied
+</FilesMatch>
+
+# Proteger arquivos de configuração
+<Files ".htaccess">
+    Require all denied
+</Files>
+
+<Files "config.js">
+    # Permitir apenas se necessário
+    # Require all denied
+</Files>
+
+# ========================================
+# Headers de Segurança
+# ========================================
+
+<IfModule mod_headers.c>
+    # Prevenir clickjacking
+    Header always append X-Frame-Options SAMEORIGIN
+    
+    # Prevenir MIME type sniffing
+    Header set X-Content-Type-Options nosniff
+    
+    # Ativar proteção XSS
+    Header set X-XSS-Protection "1; mode=block"
+    
+    # Política de referrer
+    Header set Referrer-Policy "strict-origin-when-cross-origin"
+    
+    # Content Security Policy (ajustar conforme necessário)
+    Header set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data:; connect-src 'self';"
+    
+    # Remover headers desnecessários
+    Header unset Server
+    Header unset X-Powered-By
+</IfModule>
+
+# ========================================
+# Configurações de MIME Types
+# ========================================
+
+<IfModule mod_mime.c>
+    # Adicionar MIME types para SVG
+    AddType image/svg+xml .svg
+    
+    # Configurar charset para JavaScript
+    AddType application/javascript .js
+    AddCharset utf-8 .js .css .html
+    
+    # MIME type para fontes
+    AddType font/woff2 .woff2
+    AddType font/woff .woff
+</IfModule>
+
+# ========================================
+# Redirecionamentos e Rewrites
+# ========================================
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    
+    # Forçar HTTPS (descomente se necessário)
+    # RewriteCond %{HTTPS} off
+    # RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+    
+    # Redirecionamento para index.html se arquivo não existir
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_URI} !^/api/
+    RewriteRule ^.*$ /index.html [L]
+    
+    # Remover extensão .html das URLs (opcional)
+    # RewriteCond %{REQUEST_FILENAME} !-d
+    # RewriteCond %{REQUEST_FILENAME} !-f
+    # RewriteRule ^([^\.]+)$ $1.html [NC,L]
+</IfModule>
+
+# ========================================
+# Configurações de Upload
+# ========================================
+
+# Limites de upload (ajustar conforme necessário)
+php_value upload_max_filesize 10M
+php_value post_max_size 50M
+php_value max_execution_time 300
+php_value max_input_time 300
+
+# ========================================
+# Otimizações de Performance
+# ========================================
+
+# Configurar KeepAlive se não estiver no httpd.conf
+<IfModule mod_headers.c>
+    Header set Connection keep-alive
+</IfModule>
+
+# Configurações de ETags
+<IfModule mod_expires.c>
+    FileETag MTime Size
+</IfModule>
+
+# ========================================
+# Configurações para Diferentes Ambientes
+# ========================================
+
+# Configuração para ambiente de desenvolvimento
+<If "%{HTTP_HOST} == 'localhost'">
+    # Desabilitar cache em desenvolvimento
+    <IfModule mod_headers.c>
+        Header set Cache-Control "no-cache, no-store, must-revalidate"
+        Header set Pragma "no-cache"
+        Header set Expires "0"
+    </IfModule>
+</If>
+
+# Configuração para ambiente de produção
+<If "%{HTTP_HOST} != 'localhost'">
+    # Headers de cache mais agressivos
+    <IfModule mod_headers.c>
+        <FilesMatch "\.(css|js|png|jpg|jpeg|gif|svg|ico|woff|woff2)$">
+            Header set Cache-Control "public, max-age=2592000"
+        </FilesMatch>
+    </IfModule>
+</If>
+
+# ========================================
+# Logs Customizados (opcional)
+# ========================================
+
+# Log de erros específico do sistema
+# ErrorLog logs/protocolo_error.log
+# CustomLog logs/protocolo_access.log combined
+
+# ========================================
+# Bloqueio de Bots Indesejados (opcional)
+# ========================================
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    
+    # Bloquear user agents suspeitos
+    RewriteCond %{HTTP_USER_AGENT} ^$ [OR]
+    RewriteCond %{HTTP_USER_AGENT} "bot|crawler|spider" [NC]
+    RewriteCond %{HTTP_USER_AGENT} !(googlebot|bingbot|slurp) [NC]
+    RewriteRule ^.*$ - [F,L]
+    
+    # Bloquear requisições suspeitas
+    RewriteCond %{QUERY_STRING} "(<|%3C).*script.*(>|%3E)" [NC,OR]
+    RewriteCond %{QUERY_STRING} "GLOBALS(=|[|%[0-9A-Z]{0,2})" [OR]
+    RewriteCond %{QUERY_STRING} "_REQUEST(=|[|%[0-9A-Z]{0,2})" [OR]
+    RewriteCond %{QUERY_STRING} "proc/self/environ" [OR]
+    RewriteCond %{QUERY_STRING} "mosConfig_[a-zA-Z_]{1,21}(=|%3D)" [OR]
+    RewriteCond %{QUERY_STRING} "base64_encode.*\(.*\)" [OR]
+    RewriteCond %{QUERY_STRING} "(\<|%3C).*script.*(\>|%3E)" [NC]
+    RewriteRule ^.*$ - [F,L]
+</IfModule>
+
+# ========================================
+# Configurações Finais
+# ========================================
+
+# Definir index padrão
+DirectoryIndex index.html index.htm
+
+# Configurar páginas de erro personalizadas
+ErrorDocument 404 /404.html
+ErrorDocument 403 /403.html
+ErrorDocument 500 /500.html
+
+# Configurar encoding padrão
+AddDefaultCharset UTF-8
+
+# ========================================
+# Comentários para Manutenção
+# ========================================
+
+# Arquivo de configuração Apache para o Sistema de Protocolo Municipal
+# Desenvolvido para o Gabinete do Vereador Marcelo Nunes
+# 
+# Este arquivo otimiza:
+# - Performance (cache, compressão)
+# - Segurança (headers, bloqueios)
+# - SEO (redirects, clean URLs)
+# - Experiência do usuário (tempos de carregamento)
+#
+# Última atualização: 2024
+# Versão: 2.0.0
+#
+# IMPORTANTE: Teste todas as configurações em ambiente de desenvolvimento
+# antes de aplicar em produção.
